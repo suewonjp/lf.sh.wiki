@@ -7,11 +7,11 @@ gi - Same as `g` except that case insensitive matching is performed
 
 `g` and `gi` commands search text from files returned by [lf or lfi](lf)
 
-The syntax is : **g [text pattern] [params for lf]**
-
-All parameters except the 1st parameter obey the rule of [lf command](lf)
-
-The 1st parameter [text pattern] is `Basic Regular Expression` (which is used by the regular `grep` command by default) pattern.
+1. **g [ text pattern ] [ params for lf ... ]**
+  - The 1st parameter [text pattern] is `Basic Regular Expression` (which is used by the regular `grep` command by default) pattern.
+  - All parameters except the 1st parameter obey the rule of [lf command](lf)
+1. g
+  - Will show help message
 
 Basically, `g` and `gi` commands have the same quirks that `lf` command has because it is invoked behind the scene;  
 See [lf or lfi](lf) for more details
@@ -26,6 +26,10 @@ See [lf or lfi](lf) for more details
     $ g [Jj]ava$ . Docu .txt
 
     Documents/text/tmp.txt:1:Java
+
+    $ g
+
+    ... help message ...
 
 ### How To Override Behavior Of `g` Using `_LIST_FILE_GREP_OPTIONS` 
 `g` command invokes `grep -n` by default

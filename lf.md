@@ -4,10 +4,10 @@ lfi - Same as `lf` except that case insensitive matching is performed
 -----------------------------------
 
 ### General Usages
-1. **lf [file pattern]**  
+1. **lf [ file pattern ]**
   - Will search every file matching the given [file pattern] through the current working directory
   - e.g) `lf .txt`
-1. **lf [base dir] [(optional) intermediate pattern] [file pattern]**  
+1. **lf [ base dir ] [ (optional) intermediate patterns ... ] [ file pattern ]**
   - Will search every file matching the given [file pattern] through the given [base dir]
   - ***IMPORTANT! : [base dir] should be a complete path name, not a partial matching pattern***
   - Thus, if [base dir] doesn't exist, the search will fail
@@ -15,6 +15,8 @@ lfi - Same as `lf` except that case insensitive matching is performed
   - e.g) `lf src web home*.js`
   - e.g) `lf ~/bin .sh`
   - e.g) `lf /usr/local share .txt`
+1. lf --help
+  - Will show help message
 
 ### Special Notations
 - `--` Notation

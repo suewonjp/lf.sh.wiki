@@ -18,6 +18,8 @@ Most of time, [lf or lfi](lf) will return multiple paths and you may need only o
 1. **lfs [index] +**  
   - Same as `lfs [index]` except that the selected path will be copied to the system clipboard
   - This is useful when you want to use that selected path for another application such as a text editor or file explorer, etc.
+1. lfs --help
+  - Will show help message
 
 **See also [lff](lff)**
 

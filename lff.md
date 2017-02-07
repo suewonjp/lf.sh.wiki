@@ -17,6 +17,8 @@ Unlike `lfs` that lets you select a particular path with index, `lff` will let y
   - Same as `lff [pattern]` except that the filtered paths will be copied to the system clipboard
   - This means this command needs a clipboard command line utility on your system
   - Refer to [this](lfs) for more details   
+1. lff --help
+  - Will show help message
 
 **[ NOTE ] This command shares basic functionalities with [lfs](lfs); Refer to that command for information not described here**
 
