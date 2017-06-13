@@ -6,3 +6,7 @@
 
 [ g command   : Quickly search text from files ](g)
 
+[ How to Configure lf.sh ](How-To-Configure)
+
+[ Quirks & Troubleshootings ](Quirks-Troubleshootings)
+

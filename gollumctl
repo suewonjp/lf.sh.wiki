@@ -1,0 +1,80 @@
+#!/bin/bash
+
+shopt -s expand_aliases
+
+hostScript=${0##*/}
+scriptDir=${0%/*}
+
+showHelp() {
+    echo "
+[ ${hostScript} ] Controll gollum
+    Options :
+        [start | stop | restart | query ]
+        -help, -h, -? : Show this message
+
+    EXAMPLE : ${hostScript} start ### to start Gollum
+            : ${hostScript} stop  ### to stop Gollum
+"
+    exit 0
+}
+
+[ $# = 0 ] && showHelp
+
+### Collect user parameters
+mode=
+while [ "$1" ]; do
+    case "$1" in
+        start) mode=start;;
+        stop) mode=stop;;
+        restart) mode=restart;;
+        query) mode=query;;
+        -help | -h | -\?) showHelp;;
+        *) break;;
+    esac
+    shift
+done
+
+cd "${scriptDir}"
+
+pgrepGollum() { 
+    pgrep -f "gollum --ref"
+}
+
+queryGollum() {
+     local pid=$( pgrepGollum )
+     [ "$pid" ] && echo [ ${hostScript} ] "Gollum is running with pid $pid..."
+}
+
+startGollum() {
+    queryGollum && return 0; 
+    local curBranch=`git symbolic-ref HEAD | cut -d"/" -f3-`
+    gollum --ref "${curBranch}" > /dev/null 2>&1 &
+    echo [ ${hostScript} ] "Gollum has started..."
+}
+
+stopGollum() {
+    local pid=$( pgrepGollum )
+    kill $pid && while kill -0 $pid > /dev/null 2>&1 ; do :; done
+    echo [ ${hostScript} ] "Gollum has successfully stopped..."
+}
+
+restartGollum() {
+    stopGollum
+    startGollum
+}
+
+case "$mode" in
+    start)
+        startGollum
+        ;;
+    stop)
+        stopGollum
+        ;;
+    restart)
+        restartGollum
+        ;;
+    query)
+        queryGollum
+        ;;
+esac
+

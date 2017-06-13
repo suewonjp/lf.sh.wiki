@@ -1,28 +1,23 @@
 lff  - Filter results returned by lf or lfi
 -----------------------------------
 
-### General Usages
-Notice that `lff` is a supplementary command for `lf` or `lfi`
+### :heavy_check_mark: General Usages
+Motivation of `lff` is same as [lfs](lfs).
 
-Motivation of `lff` is same as `lfs`.
+Unlike `lfs` that lets you select a particular path with index, `lff` will let you do that by filtering with **BASIC REGULAR EXPRESSION**
 
-Unlike `lfs` that lets you select a particular path with index, `lff` will let you do that by filtering with **basic regular expression**
+1. `lff`  
+    - Will list all the paths returned by previous call of `lf` or `lfi` 
+1. `lff [pattern]`  
+    - Will select one or more paths matching [pattern] from the paths found by previous call of `lf` or `lfi`
+    - [pattern] is `BASIC REGULAR EXPRESSION` used by `grep` command
+1. `lff [pattern] +`  
+    - Same as `lff [pattern]` except that the obtained paths will be copied to the system clipboard
+    - Refer to [lfs command](lfs) for more details   
+1. `lff --help`
+    - Will show help message
 
-1. **lff**  
-  - Will list all the paths returned by previous call of `lf` or `lfi` 
-1. **lff [pattern]**  
-  - Will select one or more paths matching [pattern] from the paths found by previous call of `lf` or `lfi`
-  - [pattern] is *basic regular expression* used by *grep* command by default.
-1. **lff [pattern] +**  
-  - Same as `lff [pattern]` except that the filtered paths will be copied to the system clipboard
-  - This means this command needs a clipboard command line utility on your system
-  - Refer to [this](lfs) for more details   
-1. lff --help
-  - Will show help message
-
-**[ NOTE ] This command shares basic functionalities with [lfs](lfs); Refer to that command for information not described here**
-
-### Examples
+### :heavy_check_mark: Examples
 
     $ lf --
 
@@ -32,7 +27,7 @@ Unlike `lfs` that lets you select a particular path with index, `lff` will let y
     files/folder 0/foo.txt
     files/folder 1/bar.txt
 
-    $lff
+    $ lff
 
     files/empty.txt
     files/folder 0/empty.txt
@@ -50,3 +45,5 @@ Unlike `lfs` that lets you select a particular path with index, `lff` will let y
 
     files/folder 1/bar.txt ## Now this path has been copied to the system clipboard...
 
+
+> [ NOTE ] This command shares basic functionalities with [lfs](lfs); Refer to that command for information not described here
