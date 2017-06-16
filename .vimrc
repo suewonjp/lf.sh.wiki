@@ -1,7 +1,7 @@
-
 set filetype=markdown
 
-:nnoremap <f8> :wa \| !./gollumctl start<CR>
+setlocal spell spelllang=en_us
 
-:nnoremap <f9> :!./gollumctl stop<CR>
+nnoremap <f8> :wa \| !./gollumctl start<CR>
+nnoremap <f9> :!./gollumctl stop<CR>
 

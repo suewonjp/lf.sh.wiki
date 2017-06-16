@@ -103,4 +103,6 @@ Notice that `:` (colon) is used as the delimiter, so you can specify folder name
     - See [lfs](lfs) or [lff](lff) for more details
 - When you want to grep text using syntax of `lf`, then use [g or gi](g)
     - e.g) `g [Jj]ava . e-book .txt` Will grep text using pattern `[Jj]ava` from files returned by `lf . e-book .txt`
+- Here are [more tips](Tips)
+
 

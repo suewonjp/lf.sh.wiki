@@ -13,3 +13,5 @@ lf.sh Documentations
 
 [ Quirks & Troubleshootings ](Quirks-Troubleshootings)
 
+[ Useful Tips ](Tips)
+
