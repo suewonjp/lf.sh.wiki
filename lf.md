@@ -53,6 +53,34 @@ lfi - Same as `lf` except that case insensitive matching is performed
     - Notice that this notation cannot be attached to [base dir] like `+` and `.+` do
         - e.g) You can't use like `lf +.+src --`
 
+### :heavy_check_mark: Quick Behavioral Control Variables
+**Available Since Version 0.7**
+
+- `ignore` variable : Use it to specify folders to ignore
+    - e.g) ignore=node_module lf .js
+    - Use colon (:) to specify multiple folders to ignore.
+        - e.g) ignore=node_module:www lf .js
+    - Quote them if they contain space characters.
+        - e.g) ignore='node_module:temp memo' lf .js
+- `append` variable : Append new search result to the existing search result.
+    - Search result of `lf` is cached and you can access that cache using [lfs](lfs) or [lff](lff)
+    - Every run of `lf` will overwrite this cache but if you use `append` variable, the new result will be appended to that cache.
+    - You don't have to assign value to `append` variable.
+
+            $ lf .js
+
+            foo.js
+            bar.js
+
+            $ append= lf .txt
+
+            foo.js
+            bar.js
+            baz.txt
+
+- `prepend` variable : Similar to `append` but it will prepend the new result to the existing result.
+    - If `append` and `prepend` are used simultaneously (mostly, pointless, though), only `prepend` will be respected.
+
 ### :heavy_check_mark: `_LIST_FILE_DIRS_IGNORE` variable
 `lf` will ignore the following dot folders whether or not you use `.+` or `+.+` notations.
 
