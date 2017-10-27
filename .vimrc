@@ -1,4 +1,10 @@
+" vim: sw=2:
+
 set filetype=markdown
+
+set cpt+=k*.md
+
+set wildignore+=.git/**,.trashcan/**
 
 setlocal spell spelllang=en_us
 

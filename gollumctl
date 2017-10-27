@@ -41,8 +41,11 @@ pgrepGollum() {
 }
 
 queryGollum() {
-     local pid=$( pgrepGollum )
-     [ "$pid" ] && echo [ ${hostScript} ] "Gollum is running with pid $pid..."
+    local pid=$( pgrepGollum )
+    [ "$pid" ] && {
+        echo [ ${hostScript} ] "Gollum is running with pid $pid..."
+        echo [ ${hostScript} ] "Access to http://localhost:4567"
+    }
 }
 
 startGollum() {
@@ -50,6 +53,7 @@ startGollum() {
     local curBranch=`git symbolic-ref HEAD | cut -d"/" -f3-`
     gollum --ref "${curBranch}" > /dev/null 2>&1 &
     echo [ ${hostScript} ] "Gollum has started..."
+    echo [ ${hostScript} ] "Access to http://localhost:4567"
 }
 
 stopGollum() {
