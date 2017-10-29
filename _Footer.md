@@ -6,6 +6,8 @@
 
 [ g command   : Quickly search text from files ](g)
 
+[ rmrf command: Safely delete files/folders using 'rm -rf' command ](rmrf)
+
 [ How to Configure lf.sh ](How-To-Configure)
 
 [ Quirks & Troubleshootings ](Quirks-Troubleshootings)

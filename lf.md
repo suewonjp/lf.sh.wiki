@@ -81,6 +81,56 @@ lfi - Same as `lf` except that case insensitive matching is performed
 - `prepend` variable : Similar to `append` but it will prepend the new result to the existing result.
     - If `append` and `prepend` are used simultaneously (mostly, pointless, though), only `prepend` will be respected.
 
+- `pre` and `post` ( **Available Since Version 0.8** )
+    - Specify some prefix using `pre` and some postfix using `post`
+    - Also can be used for [lfs](lfs) or [lff](lff)
+
+            $ pre='( ' post=' )' lf .js
+
+            ( foo.js )
+            ( bar.js )
+
+- `q` or `qq` ( **Available Since Version 0.8** )
+    - `q` is a shortcut for `pre=\' post=\'` and `pp` is a shortcut for `pre=\" post=\"`
+    - Also can be used for [lfs](lfs) or [lff](lff)
+
+            $ q= lf .js
+
+            'foo.js'
+            'bar.js'
+
+            $ qq= lf .js
+
+            "foo.js"
+            "bar.js"
+
+- `nul` ( **Available Since Version 0.8** )
+    - Use nul byte as the separator instead of new line character
+    - Useful when you have a filename containing spaces or new line characters
+    - Also can be used for [lfs](lfs) or [lff](lff)
+
+            $ nul= lf .js | while read -d $'\0' f; do
+                cp "$f" "$f.bak"
+            done
+
+            $ nul= lfs | xargs -0 rm
+
+- `del` ( **Available Since Version 0.8** )
+    - Delete files/folders found by `lf` or `lfi` or [lfs](lfs) or [lff](lff)
+    - It uses [rmrf](rmrf) command to delete files/folders
+
+            $ del= lf .js
+
+            lf.sh : Are you sure if you want to delete the following path? (y or n)
+                foo.js
+                bar.js
+            y
+            lf.sh : "foo.js" (file) deleted...
+            lf.sh : "bar.js" (file) deleted...
+
+> You can configure Behavior Control Variables ( **Available Since Version 0.8** )  
+> [Refer to this](https://github.com/suewonjp/lf.sh/wiki/how-to-configure#heavy_check_mark-configuring-names-of-behavior-control-variables)
+
 ### :heavy_check_mark: `_LIST_FILE_DIRS_IGNORE` variable
 `lf` will ignore the following dot folders whether or not you use `.+` or `+.+` notations.
 
