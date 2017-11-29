@@ -128,6 +128,62 @@ lfi - Same as `lf` except that case insensitive matching is performed
             lf.sh : "foo.js" (file) deleted...
             lf.sh : "bar.js" (file) deleted...
 
+- `sym` ( **Available Since Version 0.9** )
+    - Search files through **symlinks** ( `lf` doesn't follow symlinks by default. )
+    - It'll work for [g](g), too.
+
+            $ tree -a test
+
+            test
+            ├── baz.lst
+            ├── database -> ../database
+            └── log
+                └── error.log
+
+            ### 'database' is not a folder. It's a symlink
+
+            $ lf test --      ### Don't follow symlinks by default.
+
+            test/baz.lst
+            test/log/error.log
+
+            $ sym= lf test -- ### Follow symlinks.
+
+            test/baz.lst
+            test/database/civilizer.h2.db
+            test/log/error.log
+    - Use case example
+        - Suppose you have a big fat project folder like the following
+
+                .
+                ├── app
+                ├── config
+                ├── database
+                ├── memo
+                ├── node_modules
+                ├── package.json
+                ├── public
+                ├── resources
+                └── start
+        - However, you mostly hang around a few subfolders like app, config, database, resources, start.
+        - And suppose other subfolders are really huge.
+        - In this scenario, running `lf` from the root folder is time-consumming and not so productive.
+        - A better strategy is creating a separate folder and putting some symlinks in that folder like so:
+
+                $ mkdir symlinks
+                $ cd symlinks
+                $ ln -s ../app app
+
+                ### Create symlinks for other folders... and the folder will look like so:
+
+                symlinks/
+                ├── app -> ../app/
+                ├── config -> ../config/
+                ├── database -> ../database/
+                ├── resources -> ../resources/
+                └── start -> ../start/
+        - Now you run like `sym= lf symlinks .js` and it will quickly find what you want. 
+
 > You can configure Behavior Control Variables ( **Available Since Version 0.8** )  
 > [Refer to this](https://github.com/suewonjp/lf.sh/wiki/how-to-configure#heavy_check_mark-configuring-names-of-behavior-control-variables)
 

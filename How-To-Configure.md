@@ -86,4 +86,6 @@ You can use the following variables to specify each of Behavior Control Variable
     - Name for `nul`
 - `_LIST_FILE_BCV_NAME_DEL`
     - Name for `del`
+- `_LIST_FILE_BCV_NAME_SYM`
+    - Name for `SYM`
 
